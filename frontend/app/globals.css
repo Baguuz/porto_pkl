@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-pixel: var(--font-pixel);
+}
+
+* {
+  scroll-behavior: auto; /* Let Lenis handle smooth scrolling */
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (max-width: 1024px) {
+  body {
+    cursor: auto;
+  }
+}
+
+/* Admin pages should show cursor */
+html.admin-page,
+body.admin-page,
+.admin-page,
+.admin-page body,
+body.admin-page *,
+.admin-page *,
+html.admin-page * {
+  cursor: auto !important;
+}
+
+/* Ensure cursor appears on all interactive and non-interactive elements in admin */
+html.admin-page *,
+body.admin-page input,
+body.admin-page textarea,
+body.admin-page select,
+body.admin-page button,
+body.admin-page a,
+body.admin-page table,
+body.admin-page tr,
+body.admin-page td,
+body.admin-page th,
+body.admin-page div,
+body.admin-page span,
+body.admin-page p,
+body.admin-page h1,
+body.admin-page h2,
+body.admin-page h3,
+body.admin-page h4,
+body.admin-page h5,
+body.admin-page h6,
+body.admin-page label,
+body.admin-page img,
+body.admin-page svg,
+.admin-page input,
+.admin-page textarea,
+.admin-page select,
+.admin-page button,
+.admin-page a,
+.admin-page table,
+.admin-page tr,
+.admin-page td,
+.admin-page th,
+.admin-page div,
+.admin-page span,
+.admin-page p,
+.admin-page h1,
+.admin-page h2,
+.admin-page h3,
+.admin-page h4,
+.admin-page h5,
+.admin-page h6,
+.admin-page label,
+.admin-page img,
+.admin-page svg {
+  cursor: auto !important;
+}
+
+/* Specific cursor types for interactive elements */
+html.admin-page input[type="text"],
+html.admin-page input[type="email"],
+html.admin-page input[type="password"],
+html.admin-page input[type="url"],
+html.admin-page input[type="date"],
+html.admin-page textarea,
+body.admin-page input[type="text"],
+body.admin-page input[type="email"],
+body.admin-page input[type="password"],
+body.admin-page input[type="url"],
+body.admin-page input[type="date"],
+body.admin-page textarea,
+.admin-page input[type="text"],
+.admin-page input[type="email"],
+.admin-page input[type="password"],
+.admin-page input[type="url"],
+.admin-page input[type="date"],
+.admin-page textarea {
+  cursor: text !important;
+}
+
+html.admin-page button,
+html.admin-page a,
+html.admin-page input[type="submit"],
+html.admin-page input[type="button"],
+html.admin-page input[type="file"],
+html.admin-page label,
+body.admin-page button,
+body.admin-page a,
+body.admin-page input[type="submit"],
+body.admin-page input[type="button"],
+body.admin-page input[type="file"],
+body.admin-page label,
+.admin-page button,
+.admin-page a,
+.admin-page input[type="submit"],
+.admin-page input[type="button"],
+.admin-page input[type="file"],
+.admin-page label {
+  cursor: pointer !important;
+}
+
+html.admin-page input[type="checkbox"],
+html.admin-page input[type="radio"],
+body.admin-page input[type="checkbox"],
+body.admin-page input[type="radio"],
+.admin-page input[type="checkbox"],
+.admin-page input[type="radio"] {
+  cursor: pointer !important;
+}
+
+html.admin-page select,
+body.admin-page select,
+.admin-page select {
+  cursor: pointer !important;
+}
+
+/* Prevent horizontal scroll */
+.overflow-hidden {
+  overflow: hidden;
+}
+
+/* Grid overlay animation */
+@keyframes gridMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 60px 60px;
+  }
+}
+
+/* Retro scanline animation */
+@keyframes scanline {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+/* Glassmorphism utility classes */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.glass-card {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.glass-header {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-section {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+}
+
+/* Pixel font styling */
+.pixel-font {
+  font-family: var(--font-pixel), monospace;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-rendering: optimizeSpeed;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Pixelated effect for headings */
+.pixel-text {
+  font-family: var(--font-pixel), monospace;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-rendering: optimizeSpeed;
+}
+
+/* Make numbers and small text pixelated */
+.pixel-numbers {
+  font-family: var(--font-pixel), monospace;
+  font-weight: 400;
+}
